@@ -1,0 +1,27 @@
+# Firmware build output
+build/
+.pio/
+.arduino/
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+
+# Local hardware configuration
+secrets.h
+device_config.local.h
+.env
+.env.*
+
+# Runtime data
+logs/
+robot_log.csv
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor configuration
+.vscode/
+.idea/
