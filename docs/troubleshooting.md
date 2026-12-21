@@ -14,3 +14,8 @@
 | RX battery shows value without hardware | Mark unavailable; do not fabricate telemetry. |
 
 Do not power or operate hardware until electrical and control safety checks pass.
+
+- ACCEL NOT NEAR 1 g: check live XYZ, power and GPIO 21/22. A device ID alone does not prove live data. Compare a known-good module at rest.
+- FRONT SENSOR WAIT or unexpected OBSTACLE STOP: capture raw channel, range and status in shade and under the failing lighting. Do not disable the stop.
+- PATH BLOCKED near a wall: record all five distances and elapsed time. Distinguish an immediate block from a sustained turn timeout.
+- USB works but pack does not: disconnect supplies before inspecting common ground and switch continuity.

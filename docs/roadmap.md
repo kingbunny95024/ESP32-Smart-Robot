@@ -1,12 +1,6 @@
-# Roadmap
+# Release gates
 
-1. Recover and preserve original firmware in a reviewed development branch.
-2. Verify electrical pinout and build both sketches with pinned dependencies.
-3. Validate RC, neutral command and link-loss fail-safe on bench.
-4. Refine TFT radar clipping, color mapping and partial redraw.
-5. Validate five ToF sensors, standalone avoidance and SD logs.
-6. Integrate encoders, IMU, IR array and calibrated odometry.
-7. Implement and test line following, path replay and additional modes incrementally.
-8. Review code rights, license, original photos and documentation before public firmware release.
-
-Target v0.1.0-alpha is proposed, not released.
+1. Reproduce both clean builds and confirm physical wiring, panel and RX IMU.
+2. Test neutral, stop and link loss with wheels raised.
+3. Repeat close-wall avoidance, track reacquisition and bright-light trials. Verify SD readback.
+4. Confirm redistribution rights, choose license and review the staged diff before publication.

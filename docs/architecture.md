@@ -12,7 +12,8 @@ flowchart LR
   RX <--> Mux[TCA9548A]
   Mux --> ToF[5 ToF sensors]
   Mux --> Encoder[2 AS5600 encoders]
-  RX <--> IMU[MPU6050]
+  Mux <--> IMU[RX IMU]
+  Tilt[MPU6050] --> TX
   RX --> SD[SD logging]
   IR[IR array] --> RX
 ```

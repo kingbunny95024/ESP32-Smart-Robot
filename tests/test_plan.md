@@ -13,7 +13,9 @@ All acceptance criteria below are proposed, not measured. Keep wheels off the gr
 | B07 | ToF mapping | All 5 channels identify correct sensor and invalid readings trigger safe behavior |
 | B08 | TFT | No clipping or wrong near-distance warning colors across all tested readings |
 | B09 | Encoders | Both signs and wrap behavior correct over measured wheel rotations |
-| B10 | SD | CSV header and row format correct; missing SD does not compromise stopping |
+| B10 | SD | Ghost route saves and reloads after power cycle (/ghost0.bin or /ghost1.bin); missing SD does not compromise stopping |
 | B11 | Autonomous | Controlled low-speed obstacle tests with physical stop available; no contact |
 
 Record firmware commit, test date, hardware revision, equipment, measured result and evidence. Never mark a pass from documentation alone.
+
+Repeat B11 with a single box, both wall sides and an enclosed corner. Record minimum clearance, side selection, stop reason and recovery. Check Line + Obstacle on both curve directions. Compare Ghost and Shape in indoor and bright conditions. Measure endpoint error. Repeat stop and link loss in joystick and tilt control. Verify the restored radar against five measured ranges and all IR states.
