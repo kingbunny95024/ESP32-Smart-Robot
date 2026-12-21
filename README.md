@@ -9,6 +9,11 @@ GitHub: [@kingbunny95024](https://github.com/kingbunny95024)
 
 **Current publication:** Documentation baseline only. The latest RX and TX sketches are not yet included or compile-verified. This repository is not currently flashable.
 
+<p align="center">
+  <img src="assets/images/smart-robot-cover.png" alt="Promotional perspective view of the ESP32 Smart Robot and handheld controller" width="440">
+</p>
+<p align="center"><em>Promotional project visual — not a firmware validation record.</em></p>
+
 ## Overview
 
 The ESP32 Smart Robot is a custom-built mobile robotic platform designed to explore autonomous navigation, wireless robot control, real-time sensor visualization and embedded systems engineering.
@@ -16,6 +21,29 @@ The ESP32 Smart Robot is a custom-built mobile robotic platform designed to expl
 The system consists of two independently powered ESP32 units: a mobile robot (RX) and a custom handheld transmitter (TX). The robot uses multiple distance sensors, wheel encoders, an inertial measurement unit and differential-drive motors. The transmitter provides joystick control, a graphical TFT interface and a menu-driven operating mode system.
 
 The project aims to combine multiple robotics applications into one expandable hardware platform.
+
+## Project Gallery
+
+### Physical prototype
+
+<p align="center">
+  <img src="assets/images/physical-prototype.jpg" alt="Physical robot and handheld controller held outdoors" width="420">
+</p>
+
+The supplied physical prototype photo shows the assembled robot enclosure and custom handheld transmitter. The promotional visuals below are illustrative and may depict configurations or display states not present in the physical prototype.
+
+### Promotional visuals
+
+<p align="center">
+  <img src="assets/images/smart-robot-top-view.png" alt="Promotional top view of robot and controller" width="300">
+  <img src="assets/images/smart-robot-cinematic.png" alt="Dark cinematic promotional view" width="300">
+</p>
+
+### Project showcase video
+
+[Watch or download the project showcase (MP4, 1080p, approximately 15 seconds)](assets/videos/smart-robot-demo.mp4).
+
+The gallery and showcase are visual project material, not independent evidence of firmware completeness or hardware test results.
 
 ## Key Features
 
