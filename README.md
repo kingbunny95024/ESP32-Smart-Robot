@@ -1,5 +1,10 @@
 # ESP32 Smart Robot & Wireless Controller
 
+> [!WARNING]
+> **TX battery sensing is unverified. Keep the 2S pack disconnected and leave GPIO36 (VP) unconnected on new builds.**
+> The firmware assumes a 2:1 divider, but the actual wiring is unknown. Across a fully charged 8.4 V pack, that divider would put 4.2 V on GPIO36 and could damage the ESP32. Do not rely on the battery gauge.
+> Use USB only for initial logic checks, with motor power disconnected. Verify the sense point, resistor values and maximum pin voltage before connecting battery power. See [power checks](hardware/assembly.md) and [ESP32 electrical limits](https://documentation.espressif.com/esp32_datasheet_en.pdf).
+
 Two classic ESP32 boards form a handheld ESP-NOW controller (TX) and a two-N20 differential-drive robot (RX). The controller shows live range, encoder and attitude data. This is a prototype for builders comfortable checking motor wiring and calibrating sensors, not an ESP32-S3 balancing robot.
 
 **Review candidate, not a release.** The original hardware works according to its builder. The public pair has not been bench-tested. Start with motor power disconnected.
