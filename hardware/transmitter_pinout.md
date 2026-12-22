@@ -4,7 +4,7 @@
 |---|---|
 | Joystick axes | 34, 35 |
 | Five-way resistor ladder | 32, external 10 k pull-up to 3.3 V |
-| Battery sense | 36 via divider |
+| Battery sense | 36; leave disconnected pending [voltage verification](assembly.md) |
 | Vibration driver / buzzer | 26 / 25 |
 | MPU6050 | SDA 21, SCL 22, 3.3 V, common ground |
 | TFT CS, DC, reset | 5, 2, 4 |

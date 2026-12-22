@@ -18,3 +18,14 @@ TX,MPU6050,1,Tilt input,,Reported hardware
 TX,Buzzer,1,GPIO25,,Firmware assignment
 TX,MP1584,1,5V buck output,,Reported hardware
 TX,Li-ion battery pack,1,2S 7.4V nominal 2600mAh,,Reported hardware
+RX,Drive wheel,2,43 mm diameter - verify shaft interface,,Owner measurement
+RX,Caster ball assembly,1,60 mm behind nose,,Owner measurement
+RX,Encoder magnet,2,Diametric - check mount and air gap,,Required for AS5600
+RX,MicroSD card,1,For Ghost Path storage - card model pending,,Required for persistence
+RX,Chassis,1,Custom - no cleared drawing,,Owner prototype
+RX,Logic power supply,1,Regulator type and ratings unknown,,Verify before pack use
+TX,Pull-up resistor,1,10k GPIO32 to 3.3 V,,Owner wiring
+TX,Controller enclosure,1,Custom - no cleared drawing,,Owner prototype
+TX,Battery sensing circuit,1,Do not connect pending verification,,Unresolved
+TX,Haptic driver,1,Part number and ratings unknown,,Unresolved
+Both,Power disconnect,2,One per unit - current rating pending,,Verify before pack use

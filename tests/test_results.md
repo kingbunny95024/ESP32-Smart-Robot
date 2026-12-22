@@ -10,20 +10,44 @@ The candidate combines Motion Control, revised close-wall avoidance and the rest
 
 ## Hardware evidence
 
-All [bench tests](test_plan.md) remain pending for this exact pair. No hardware was flashed in the release audit.
+The owner identified the source folders as working on the original hardware. The entries below are owner observations, not independent passes or a record of the exact binary flashed. No hardware was flashed during review. [Bench checklist](test_plan.md) and [reproduction cases](cases.md).
 
-| Area | Earlier owner observations | Required retest |
-|---|---|---|
-| RC and Settings | Link, joystick, five-way input and two-motor driving reported working | Both wheel signs, idle, link loss and restored radar |
-| Sensor Test and Horizon | Encoder-driven wheels, IMU attitude and IR display reported working | Independent wheel counts, axis signs and installed IMU identity |
-| Motion Control | Replacement TX MPU6050 calibrated; tilt drive worked, taps caused disarming | Neutral, tilt limits, tap handling, stop and reconnect |
-| Line Follow | Full speed reported with P 125, I 0, D 30 | Repeat on known track |
-| Line + Obstacle | Tracking improved; bypass not established | Both curve directions and reacquisition |
-| Obstacle Avoidance | Earlier close approach caused immediate PATH BLOCKED | Recent recovery change unverified |
-| Shape and Ghost | Indoor operation reported; false stops under brighter lighting | Measure accuracy and check invalid range behavior |
-| SD storage | Route use reported, persistence not demonstrated | Save, restart, reload and compare; repeat without card |
+| Mode | Original hardware | Public candidate hardware | Follow-up |
+|---|---|---|---|
+| RC Control | Verified joystick and motor response | Not tested | Restored radar, neutral and link loss A6 |
+| Line Follow | Verified full speed P 125, I 0, D 30 | Not tested | Repeat on marked track |
+| Line + Obstacle | Known issue: inconsistent bypass | Not tested | Both curve directions A2 |
+| Shape Drawing | Indoor operation verified; bright-light false stops | Not tested | A3 and endpoint error |
+| Obstacle Avoidance | Known issue: immediate PATH BLOCKED | Not tested | Latest recovery change A1 |
+| Ghost Path | Indoor route use verified; false stops reported | Not tested | A3, A4, measure drift |
+| Horizon | Verified attitude, encoder-driven wheels and IR display | Not tested | Axis, wheel and reset checks |
+| Motion Control | Tilt drive verified; tap disarms reported | Not tested | Check latest response A5 |
+| Sensor Test | Verified live sensor readings | Not tested | ID, channel and invalid-data checks |
+| Settings | Verified five-way input and TX leveling | Not tested | Restart and verify saved settings |
 
-## Clean builds on ESP32 core 3.3.11
+## Fresh PR checkout
+
+[755c7c16d55e5ffc5deb656cd1e665e0d8735e77](https://github.com/kingbunny95024/ESP32-Smart-Robot/commit/755c7c16d55e5ffc5deb656cd1e665e0d8735e77), Windows, Arduino CLI 1.5.1 (01f3d4f2b), ESP32 Dev Module defaults. Separate clean build paths, isolated data, user and cache directories. Core 3.3.11 and classic ESP32 tools extracted from checksum-checked cached packages; local library copies with the repository TFT setup. The fresh package download procedure and Linux CI were not exercised by this run.
+
+~~~powershell
+# $cli is the CLI executable; $i is the isolated temporary directory
+foreach ($s in 'RX_Robot','TX_Controller') {
+  & $cli compile --clean --fqbn esp32:esp32:esp32 --verbose --build-path "$i/$s" "firmware/$s"
+}
+~~~
+
+| Sketch | Exit | Flash / 1,310,720 bytes | Global RAM / 327,680 bytes | Remaining static report |
+|---|---:|---:|---:|---:|
+| RX | 0 | 1,045,817 (79%) | 82,516 (25%) | 245,164 |
+| TX | 0 | 1,151,623 (87%) | 122,636 (37%) | 205,044 |
+
+The linker report is not runtime heap or task stack headroom. Each flash result was 16 bytes lower than the earlier run below; no cause attributed. Both used FS, SPI, Preferences, WiFi, Networking and Wire 3.3.11. RX used SD 3.3.11 and VL53L0X 1.3.1; TX used SPIFFS 3.3.11 and TFT_eSPI 2.5.43. CI status: not run in this review.
+
+### Comparison with the owner's working folders
+
+After normalizing line endings and trailing whitespace, the included RX firmware matches. TX Config.h replaces the peer MAC with zeros and Display.cpp replaces the menu author handle with Smart Robot. Entry sketches were renamed for their new Arduino folders. The TX copy omits HandFollow and TouchControl source pairs, duplicate TXMode_MainMenu.h.h and the stale TFT_eSPI_User_Setup.h. Use firmware/config/User_Setup.h. The public tree includes bundled Fusion with notices, not private test files, tools or backups.
+
+## Earlier clean builds on ESP32 core 3.3.11
 
 Arduino CLI 1.5.1, esp32:esp32:esp32, default options, separate clean build directories. [Commands](../docs/installation.md). No SPI alias or renderer edits. Both commands exited 0.
 
