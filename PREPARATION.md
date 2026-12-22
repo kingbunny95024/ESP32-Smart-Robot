@@ -1,4 +1,6 @@
-# Documentation baseline manifest
+# Historical documentation baseline (063b2fc)
+
+This records the pre-firmware state only. See [current candidate evidence](tests/test_results.md) for the review branch.
 
 This is the public documentation baseline approved by the repository owner. It is not a flashable firmware release.
 

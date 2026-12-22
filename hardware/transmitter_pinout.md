@@ -1,18 +1,13 @@
-# Transmitter pinout
+# Controller wiring (candidate)
 
-Historical configuration; verify against physical wiring.
+| Function | ESP32 GPIO |
+|---|---|
+| Joystick axes | 34, 35 |
+| Five-way resistor ladder | 32, external 10 k pull-up to 3.3 V |
+| Battery sense | 36; leave disconnected pending [voltage verification](assembly.md) |
+| Vibration driver / buzzer | 26 / 25 |
+| MPU6050 | SDA 21, SCL 22, 3.3 V, common ground |
+| TFT CS, DC, reset | 5, 2, 4 |
+| TFT MOSI, SCLK, MISO | 23, 18, 19 |
 
-| Signal | GPIO |
-|---|---:|
-| Joystick X | 34 |
-| Joystick Y | 35 |
-| Joystick SW | 27 |
-| Five-way ladder | 32 |
-| Battery ADC | 36 |
-| TFT CS | 5 |
-| TFT SCLK | 18 |
-| TFT MOSI | 23 |
-| TFT DC | 2 |
-| TFT RST | 4 |
-
-Vibration driver, DFPlayer UART and any other output assignments pending. GPIO34–39 on classic ESP32 are input-only. Verify boot strapping and ADC range. The reported 20k/10k divider yields 2.8 V at 8.4 V nominal maximum; verify tolerances, ADC attenuation and calibration. TX power regulator reportedly MP1584 set to 5 V; confirm before connection.
+[Active display setup](../firmware/config/User_Setup.h): ST7789 BGR, 240 x 320, rotation 1 for landscape, write 27 MHz, read 6 MHz. The earlier ILI9341 profile is not the installed configuration. Verify panel identity and actual MISO connection. Historical GPIO 27 switch and audio accessories are not required by this configuration.

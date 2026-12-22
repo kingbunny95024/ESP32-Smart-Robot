@@ -5,16 +5,27 @@ RX,TB6612FNG,1,Dual H-bridge,,Reported hardware
 RX,VL53L0X,5,Time-of-flight distance sensor,,Reported hardware
 RX,TCA9548A,1,8-channel I2C multiplexer,,Reported hardware
 RX,AS5600,2,Magnetic wheel encoder,,Reported hardware
-RX,MPU6050,1,IMU,,Reported hardware
+RX,InvenSense IMU,1,MPU6050 or replacement ID 0x70 - verify,,Reported hardware
 RX,6M5 IR sensor array,1,Exact model pending,,Reported hardware
 RX,MicroSD module,1,SPI interface,,Reported hardware
 RX,Li-ion battery pack,1,2S 7.4V nominal 2600mAh,,Reported hardware
 TX,ESP32 development board,1,Exact board revision pending,,Reported hardware
-TX,ILI9341 display,1,2.8 inch 240x320 SPI,,Reported hardware
+TX,ST7789 profile display,1,2.8 inch 240x320 SPI,,Reported hardware
 TX,DJI gimbal joystick,1,Analog X/Y with switch,,Reported hardware
 TX,Five-way switch,1,Analog resistor ladder,,Reported hardware
-TX,Vibration motor,1,Driver and pin pending,,Reported hardware
-TX,DFPlayer Mini,1,UART audio module,,Reported hardware
-TX,Speaker,1,1W,,Reported hardware
+TX,Vibration motor,1,GPIO26 - verify driver,,Reported hardware
+TX,MPU6050,1,Tilt input,,Reported hardware
+TX,Buzzer,1,GPIO25,,Firmware assignment
 TX,MP1584,1,5V buck output,,Reported hardware
 TX,Li-ion battery pack,1,2S 7.4V nominal 2600mAh,,Reported hardware
+RX,Drive wheel,2,43 mm diameter - verify shaft interface,,Owner measurement
+RX,Caster ball assembly,1,60 mm behind nose,,Owner measurement
+RX,Encoder magnet,2,Diametric - check mount and air gap,,Required for AS5600
+RX,MicroSD card,1,For Ghost Path storage - card model pending,,Required for persistence
+RX,Chassis,1,Custom - no cleared drawing,,Owner prototype
+RX,Logic power supply,1,Regulator type and ratings unknown,,Verify before pack use
+TX,Pull-up resistor,1,10k GPIO32 to 3.3 V,,Owner wiring
+TX,Controller enclosure,1,Custom - no cleared drawing,,Owner prototype
+TX,Battery sensing circuit,1,Do not connect pending verification,,Unresolved
+TX,Haptic driver,1,Part number and ratings unknown,,Unresolved
+Both,Power disconnect,2,One per unit - current rating pending,,Verify before pack use

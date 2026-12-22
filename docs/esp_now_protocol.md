@@ -1,9 +1,12 @@
-# ESP-NOW protocol — design proposal
+# ESP-NOW v2
 
-No recovered latest packet definitions yet. Do not flash this design as if compatible with existing firmware.
+Compare both Packet.h files before mixing builds. Packed ESP32 native fields match in order and width; some byte fields are grouped differently in source. Magic 0x51C3, version 2. Compile-time checks enforce sizes and key byte offsets:
 
-Proposed fields: protocol version, message type, sequence counter, requested mode, normalized drive/steering command, arm/stop flag. Return telemetry: last accepted sequence, mode, five ToF readings with validity flags, link status, and available sensor fields. Represent missing battery measurements as unavailable.
+| Direction | Type | Bytes | Offsets |
+|---|---|---:|---|
+| Controller to robot | TxPacket | 26 | buttons 7, tuneP_LF 8, seq 18 |
+| Robot to controller | RxPacket | 43 | distanceMm 9, irBits 19, ghostX 21, lapState 34, uptimeMs 39 |
 
-Use fixed-width types, explicitly specified serialization and consistent length checks on both endpoints. Reject unexpected peer addresses, unsupported versions, invalid lengths and out-of-range commands. Store peer configuration locally; never publish private device configuration. ESP-NOW link setup, channel and encryption policy require validation.
+Peer channel 0 uses the current radio channel: match both devices. TX expects the configured robot MAC. RX selects the first valid sender; this is not authentication. Test in isolation. Verify stop on command loss for each mode, including motion control, before floor tests. Layout checks do not prove radio operation.
 
-Candidate failsafe target: stop motor drive within 500 ms after the last valid command; start disabled, require deliberate re-arm after loss. Validate on bench before ground testing. Never rely on wireless stopping as the sole physical safety measure.
+All nine shared *Protocol.h files compared byte-for-byte equal in the review copy. The Packet.h headers are not text-identical. Repeat the layout comparison when changing either endpoint.
